@@ -1,0 +1,8 @@
+export CROSS_COMPILE=aarch64-linux-
+make clean
+make
+file hello libmessage.so
+aarch64-linux-gnu-readelf -d hello
+aarch64-linux-gnu-readelf -Ws hello | grep -E 'print_message| UND '
+aarch64-linux-gnu-readelf -Ws libmessage.so | grep -E 'print_message| UND '
+aarch64-linux-gnu-readelf -d hello | grep -E 'NEEDED|RUNPATH|RPATH'
